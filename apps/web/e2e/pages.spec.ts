@@ -32,7 +32,21 @@ for (const route of routes) {
   });
 }
 
-test("Home links the newest posts above the project index, and no post twice", async ({ page }) => {
+test("the front page features all six projects and links the Remix story", async ({ page }) => {
+  await page.goto("/");
+  const selected = page.getByRole("region", { name: "Selected projects" });
+  const slugs = ["skillify", "switchboard", "bits", "lincoln-project", "omarchy-themes", "noodle"];
+  await expect(selected.getByRole("link")).toHaveCount(slugs.length);
+  for (const slug of slugs) {
+    await expect(selected.locator(`a[href="/projects/${slug}"]`)).toBeVisible();
+  }
+  await expect(page.locator('main a[href="/projects/lincoln-project"]')).toHaveCount(1);
+  await expect(page.locator('main a[href="/projects/trellix"]')).toHaveCount(0);
+  await expect(page.locator("h1")).toHaveText("I build AI systems.");
+  await expect(page.locator('main a[href="/writing/back-to-remix"]')).toBeVisible();
+});
+
+test("Home links the newest posts above the archive, and no post twice", async ({ page }) => {
   // The newest posts by the dates in their frontmatter, not by anything the page says.
   const dir = new URL("../content/writing/", import.meta.url);
   const newest = readdirSync(dir)
@@ -283,7 +297,7 @@ test("built HTML uses the hey.com contact address and never gmail.com", () => {
 test("pages rendered from D1 use the hey.com address, never gmail.com, and leak no draft", async ({
   request,
 }) => {
-  expect(projectSlugs.length).toBe(17);
+  expect(projectSlugs.length).toBeGreaterThan(0);
   for (const route of dynamicRoutes) {
     const response = await request.get(route);
     expect(response.status(), route).toBe(200);

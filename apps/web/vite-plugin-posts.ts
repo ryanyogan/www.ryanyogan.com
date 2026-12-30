@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import type { Plugin } from "vite";
-import { parseFrontmatter } from "./src/lib/frontmatter";
-import { type ProseImages, renderMarkdown } from "./src/lib/markdown";
-import { typographicQuotes } from "./src/lib/quotes";
+import { parseFrontmatter } from "./src/lib/frontmatter.ts";
+import { type ProseImages, renderMarkdown } from "./src/lib/markdown.ts";
+import { typographicQuotes } from "./src/lib/quotes.ts";
 
 /** Whole minutes to read the rendered body at 230 words a minute. */
 function readingMinutes(html: string): number {

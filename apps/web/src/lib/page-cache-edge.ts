@@ -1,4 +1,3 @@
-import { createMiddleware } from "@tanstack/react-start";
 import { waitUntil } from "cloudflare:workers";
 import { purgePages, servePage, type PageCache } from "./page-cache";
 
@@ -22,24 +21,9 @@ function edgeCache(): PageCache | null {
   }
 }
 
-/**
- * Global request middleware (src/start.ts, outermost): serves /, /projects and
- * /projects/<slug> from the edge cache when it can, and stores what it renders. The rules
- * are in ./page-cache.ts.
- */
-export const pageCache = createMiddleware().server(async ({ next, request }) => {
-  let result: Awaited<ReturnType<typeof next>> | undefined;
-  const response = await servePage(request, {
-    cache: edgeCache(),
-    waitUntil: (work) => waitUntil(work),
-    render: async () => {
-      result = await next();
-      return result.response;
-    },
-  });
-  // A cache hit never ran the router: the response is all there is.
-  return result ? { ...result, response } : response;
-});
+export function serveAtEdge(request: Request, render: () => Promise<Response>): Promise<Response> {
+  return servePage(request, { cache: edgeCache(), waitUntil, render });
+}
 
 /**
  * Called by every admin write after it succeeds, and awaited, so the owner's next request

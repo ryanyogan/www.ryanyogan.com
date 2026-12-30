@@ -24,6 +24,7 @@ describe("structured data", () => {
   it("describes the person with the employer and title /work states, and no gmail address", () => {
     const person = personNode();
     expect(person.name).toBe("Ryan Yogan");
+    expect(person.mainEntityOfPage).toBe(absoluteUrl("/work"));
     expect(person.sameAs).toEqual([
       "https://github.com/ryanyogan",
       "https://linkedin.com/in/ryanyogan",
@@ -51,6 +52,11 @@ describe("structured data", () => {
     };
     const code = projectNode({ ...base, github: "https://github.com/ryanyogan/x" });
     expect(code["@type"]).toBe("SoftwareSourceCode");
+    expect(code["@id"]).toBe(`${absoluteUrl("/projects/x")}#project`);
+    expect(code.mainEntityOfPage).toEqual({
+      "@type": "WebPage",
+      "@id": absoluteUrl("/projects/x"),
+    });
     expect(code.codeRepository).toBe("https://github.com/ryanyogan/x");
     expect(code.programmingLanguage).toEqual(["TypeScript"]);
     expect(code.keywords).toBe("Cloudflare Workers");
@@ -81,7 +87,23 @@ describe("seo", () => {
       content: "https://ryanyogan.com/projects",
     });
     expect(head.meta).toContainEqual({ property: "og:type", content: "website" });
+    expect(head.meta).toContainEqual({ name: "author", content: "Ryan Yogan" });
+    expect(head.meta).toContainEqual({ name: "robots", content: "max-image-preview:large" });
     expect(head.scripts).toEqual([]);
+  });
+
+  it("carries the post byline and the headline without the site suffix into social tags", () => {
+    const { meta } = seo({
+      title: "A post · Ryan Yogan",
+      ogTitle: "A post",
+      author: "Human + AI",
+      description: "An experiment.",
+      path: "/writing/post",
+      image: { path: "/og/post.png", alt: "A post" },
+    });
+    expect(meta).toContainEqual({ name: "author", content: "Human + AI" });
+    expect(meta).toContainEqual({ name: "twitter:title", content: "A post" });
+    expect(meta).toContainEqual({ name: "twitter:description", content: "An experiment." });
   });
 
   it("names the preview image with an absolute URL, its size, type and alt text", () => {

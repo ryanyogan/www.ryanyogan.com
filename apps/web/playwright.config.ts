@@ -22,7 +22,7 @@ const BROKEN_PORT = 4177;
 // `db:e2e` deletes dist/server/.dev.vars (the build copies a developer's .dev.vars there), so
 // the only vars either Worker sees are the ones given here.
 const preview = (port: number, stateDir: string, env: Record<string, string>) => ({
-  command: `pnpm exec vite preview --port ${port} --strictPort`,
+  command: `pnpm exec vite preview --bypass-lock --port ${port} --strictPort`,
   url: `http://localhost:${port}/work`,
   // Never reuse: a preview started before the last build serves stale files.
   reuseExistingServer: false,

@@ -642,7 +642,7 @@ test.describe("signed in (local bypass, test-only database)", () => {
     request,
   }) => {
     await gotoAdmin(page, "/admin/import");
-    await page.getByRole("button", { name: `Import ${imported.repo} as a draft` }).click();
+    await page.getByRole("button", { name: `Import as draft: ${imported.repo}` }).click();
     await expect(page).toHaveURL(`${ADMIN_ORIGIN}/admin/projects/${imported.slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Edit ${imported.title}`);
     await expect(page.getByText("source: github")).toBeVisible();
@@ -674,7 +674,7 @@ test.describe("signed in (local bypass, test-only database)", () => {
     await gotoAdmin(page, "/admin/import");
     await expect(repoRow(page, imported.repo)).toContainText("Imported");
     await expect(
-      page.getByRole("button", { name: `Import ${imported.repo} as a draft` }),
+      page.getByRole("button", { name: `Import as draft: ${imported.repo}` }),
     ).toHaveCount(0);
   });
 
@@ -750,7 +750,7 @@ test.describe("signed in (local bypass, test-only database)", () => {
     page,
   }) => {
     await gotoAdmin(page, "/admin/import");
-    await page.getByRole("button", { name: "Import stub-http-home as a draft" }).click();
+    await page.getByRole("button", { name: "Import as draft: stub-http-home" }).click();
     await expect(page).toHaveURL(`${ADMIN_ORIGIN}/admin/projects/stub-http-home`);
     await page.getByRole("button", { name: "Draft with AI" }).click();
     await expect(page.getByTestId("ai-error")).toContainText("rate limited");

@@ -17,7 +17,7 @@ const notFound = () =>
 export const Route = createFileRoute("/og/projects/$file")({
   server: {
     handlers: {
-      GET: async ({ params }) => {
+      GET: async ({ params, request }) => {
         const slug = /^([a-z0-9]+(?:-[a-z0-9]+)*)\.png$/.exec(params.file)?.[1];
         if (!slug) return notFound();
         let project: Awaited<ReturnType<typeof getPublishedProject>>;
@@ -31,12 +31,11 @@ export const Route = createFileRoute("/og/projects/$file")({
           });
         }
         if (!project) return notFound();
-        // On first use: the renderer (about 2 MB of WebAssembly) stays off every other request.
+        const headers = { "Content-Type": "image/png", "Cache-Control": PROJECT_PAGE_CACHE };
+        // Start passes HEAD through GET. Check publication, but skip loading the WebAssembly renderer.
+        if (request.method === "HEAD") return new Response(null, { headers });
         const { renderCardResponse } = await import("~/lib/og/render-project");
-        return renderCardResponse(projectCard(project), {
-          "Content-Type": "image/png",
-          "Cache-Control": PROJECT_PAGE_CACHE,
-        });
+        return renderCardResponse(projectCard(project), headers);
       },
     },
   },

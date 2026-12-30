@@ -2,12 +2,13 @@ import { footerLinks } from "@repo/shared";
 
 export const SITE_URL = "https://ryanyogan.com";
 export const SITE_NAME = "Ryan Yogan";
-export const SITE_TITLE = "Ryan Yogan. Leads engineering teams, builds agent systems.";
+const TITLE_SEPARATOR = " · ";
+export const SITE_TITLE = `${SITE_NAME}${TITLE_SEPARATOR}AI systems, coding agents and MCP`;
 export const SITE_DESCRIPTION =
-  "Ryan Yogan leads engineering teams and builds agent systems himself. Twenty years of scaling orgs; the last two spent deep in agent memory, MCP, and durable AI workflows.";
+  "Ryan Yogan builds AI systems at Chromatic. His work includes MCP servers, evaluations for coding agents and experiments with agent memory.";
 export const SITE_LOCALE = "en_US";
-/** The third-person paragraph /work shows: the description above, and the city from the footer. */
-export const PERSON_BIO = `${SITE_DESCRIPTION} He is based in Chicago.`;
+/** The third-person paragraph on /work doubles as a short bio. */
+export const PERSON_BIO = `${SITE_DESCRIPTION} He is a Senior Staff Engineer based in Chicago with more than 20 years of experience building software.`;
 
 /**
  * The one URL form of the site: no trailing slash, except the root. Canonicals, Open Graph,
@@ -20,7 +21,7 @@ export function absoluteUrl(path: string): string {
 }
 
 export function pageTitle(title: string): string {
-  return `${title} · ${SITE_NAME}`;
+  return `${title}${TITLE_SEPARATOR}${SITE_NAME}`;
 }
 
 /** The canonical link for a route. Every route sets its own; the root sets none. */
@@ -52,12 +53,14 @@ export function personNode(): JsonLdNode {
     "@id": PERSON_ID,
     name: SITE_NAME,
     url: absoluteUrl("/"),
+    mainEntityOfPage: absoluteUrl("/work"),
     jobTitle: "Senior Staff Engineer",
     worksFor: { "@type": "Organization", name: "Chromatic", url: "https://www.chromatic.com" },
     description: SITE_DESCRIPTION,
     knowsAbout: [
       "Engineering leadership",
-      "Agent systems",
+      "Coding agents",
+      "AI agent evaluation",
       "Agent memory and persistence",
       "Model Context Protocol (MCP)",
       "Durable background execution",
@@ -169,12 +172,13 @@ export function projectNode(project: {
   const keywords = project.tech.filter((name) => !LANGUAGES.has(name.toLowerCase()));
   return {
     "@type": project.github ? "SoftwareSourceCode" : "CreativeWork",
-    "@id": url,
+    "@id": `${url}#project`,
     url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     name: project.title,
     description: project.tagline,
     author: personRef(),
-    ...(project.image ? { image: absoluteUrl(project.image) } : {}),
+    ...(project.image ? { image: imageUrl(project.image) } : {}),
     ...(project.github ? { codeRepository: project.github } : {}),
     ...(project.github && languages.length ? { programmingLanguage: languages } : {}),
     ...(keywords.length ? { keywords: keywords.join(", ") } : {}),
@@ -251,6 +255,7 @@ export function imageMeta(image: SeoImage): MetaTag[] {
 export function seo({
   title,
   description,
+  author = SITE_NAME,
   path,
   image,
   ogTitle = title,
@@ -260,6 +265,7 @@ export function seo({
 }: {
   title: string;
   description: string;
+  author?: string;
   path: string;
   image: SeoImage;
   /** Posts drop the site-name suffix here. */
@@ -272,10 +278,14 @@ export function seo({
   const tags: MetaTag[] = [
     { title },
     { name: "description", content: description },
+    { name: "author", content: author },
+    { name: "robots", content: "max-image-preview:large" },
     { property: "og:title", content: ogTitle },
     { property: "og:description", content: description },
     { property: "og:url", content: absoluteUrl(path) },
     { property: "og:type", content: type },
+    { name: "twitter:title", content: ogTitle },
+    { name: "twitter:description", content: description },
     ...imageMeta(image),
     ...meta,
   ];

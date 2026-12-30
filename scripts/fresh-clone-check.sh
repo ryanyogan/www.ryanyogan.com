@@ -5,12 +5,11 @@
 #                                               directory, install there, start dev, check
 #   sh scripts/fresh-clone-check.sh --in-place  start dev in this checkout and check (CI,
 #                                               where the checkout already is a fresh clone)
-# Passes when / and /projects answer 200, /projects links the 17 seeded projects and the
+# Passes when / and /projects answer 200, /projects links all seeded projects and the
 # server log has no "no such table". PORT picks the dev port (default 3111).
 set -eu
 
 PORT="${PORT:-3111}"
-EXPECTED=17
 here=$(cd "$(dirname "$0")/.." && pwd)
 work=""
 pid=""
@@ -39,6 +38,8 @@ else
 fi
 
 cd "$dir"
+EXPECTED=$(find apps/web/content/projects -type f -name '*.md' | wc -l | tr -d ' ')
+[ "$EXPECTED" -gt 0 ]
 # Its own process group, so the whole dev tree can be stopped; no remote bindings needed.
 NO_REMOTE_BINDINGS=1 setsid pnpm --filter @repo/web dev --port "$PORT" --strictPort >"$log" 2>&1 &
 pid=$!

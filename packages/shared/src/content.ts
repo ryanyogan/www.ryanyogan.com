@@ -2,7 +2,7 @@ import type { NavLink, ProjectGroupInfo, ProjectStatus, WorkSection } from "./ty
 
 /** Bio from the owner's live Work page. Not rendered by the current /work route. */
 export const workBio =
-  "Principal-level engineer with 20+ years building distributed systems, leading high-performing teams, and shipping production software at scale. Scaled Procore's UI engineering org from 8 to 65+ through hypergrowth and IPO; spent the last four years independently building production systems across AI, developer tooling, and edge infrastructure. I write code I'm proud of, hire people who get better than me, and champion empathy and curiosity.";
+  "I build AI systems at Chromatic. I’ve spent more than 20 years writing software and growing engineering teams, including Procore’s UI team through its IPO.";
 
 /**
  * Roles as the owner's LinkedIn lists them (checked 2026-10-04): same company,
@@ -20,10 +20,8 @@ export const workSections: WorkSection[] = [
         type: "Full-time",
         dates: "Jun 2026 — Present",
         location: "Remote",
-        // LinkedIn gives this role no description. The summary is the owner's own words
-        // (2026-10-04), and the site says no more than this.
         description: "",
-        summary: "Lead AI engineering and build too: AI, MCP and core services.",
+        summary: "I build MCP servers, evaluations for coding agents and the services behind them.",
         highlights: [],
         tags: [],
       },

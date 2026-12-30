@@ -19,6 +19,22 @@ lead story, ruled columns, a colophon, in a day and a night edition. The spec is
 to open in a browser. Type is Newsreader (400, 700, 400 italic) and IBM Plex Sans Condensed (600),
 self-hosted: `apps/web/src/styles/fonts.css` says how they load.
 
+## Public URLs
+
+Cloudflare Single Redirects on the two zones send HTTP and the www host to
+`https://ryanyogan.com`. The `yogan.dev` and `www.yogan.dev` rules preserve paths and query
+strings. Four old paths have more specific destinations.
+
+| Old path           | Destination                     |
+| ------------------ | ------------------------------- |
+| `/projects/fizzy`  | `/projects/fizzy-do-mcp`        |
+| `/projects/hockey` | `/projects/yogan-hockey`        |
+| `/projects/klippy` | `/projects/bits#build-an-agent` |
+| `/system`          | `/projects`                     |
+
+Keep these rules ahead of the general redirect. Project subdomains such as
+`bits.yogan.dev` serve their own apps. A Worker deploy does not configure zone rules.
+
 ## Where content lives
 
 - `/work`, `/writing`, posts and `/rss.xml` are prerendered at build time from `packages/shared` and

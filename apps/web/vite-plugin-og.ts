@@ -4,7 +4,7 @@ import { basename, join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import type { Plugin } from "vite";
-import { parseFrontmatter } from "./src/lib/frontmatter";
+import { parseFrontmatter } from "./src/lib/frontmatter.ts";
 import {
   OG_FONT_FAMILY,
   OG_FONT_FILES,
@@ -14,8 +14,8 @@ import {
   ogAlt,
   ogCard,
   postKicker,
-} from "./src/lib/og/template";
-import { typographicQuotes } from "./src/lib/quotes";
+} from "./src/lib/og/template.ts";
+import { typographicQuotes } from "./src/lib/quotes.ts";
 
 /**
  * Social preview images for the pages whose text is known when the site is built: Home,
@@ -35,14 +35,14 @@ const PAGES: (OgCard & { route: string; file: string })[] = [
   {
     route: "/",
     file: "home",
-    title: "I lead engineering teams and build agent systems myself.",
+    title: "I build AI systems.",
   },
-  { route: "/work", file: "work", title: "Work with me.", kicker: "Work" },
+  { route: "/work", file: "work", title: "What I work on.", kicker: "Work" },
   { route: "/now", file: "now", title: "What I am doing now.", kicker: "Now" },
   {
     route: "/projects",
     file: "projects",
-    title: "Everything I’ve built, with its real status.",
+    title: "What I’ve been building.",
     kicker: "Projects",
   },
   {

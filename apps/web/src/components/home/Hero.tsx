@@ -2,10 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { Lakefront } from "./HomeArt";
 
 const scaleNumbers: { from?: string; value: string; label: string }[] = [
-  { from: "8", value: "65+", label: "engineers, 11 squads, Procore" },
-  { from: "150", value: "2,300", label: "employees, then an IPO" },
-  { value: "700+", label: "interviews conducted" },
-  { value: "50+", label: "hires made" },
+  { from: "8", value: "65+", label: "UI engineers at Procore" },
+  { from: "11s", value: "2s", label: "critical page loads at Procore" },
+  { value: "900+", label: "EC2 instances replaced at Sonian" },
+  { value: "40%+", label: "cost savings from the move to Lambda" },
 ];
 
 /**
@@ -16,36 +16,38 @@ export function Hero() {
   return (
     <section aria-labelledby="home-h" className="lead band">
       <div className="lead-head">
-        <div className="kicker">The lead &middot; Twenty years in</div>
-        <h1 id="home-h">I lead engineering teams and build agent systems myself.</h1>
+        <div className="kicker">The lead &middot; Chicago</div>
+        <h1 id="home-h">I build AI systems.</h1>
         <p className="lede">
-          Twenty years of scaling engineering orgs. The last two spent deep in agent memory, MCP,
-          and durable AI workflows.
+          At Chromatic, I build tools for coding agents and test whether they get the job done.
         </p>
       </div>
       <div className="lead-body">
         <div>
           <p className="dropcap">
-            <b>Co-founder and CTO</b> of an AI startup in construction procurement. Built and led a
-            team of 8. <b>VP of R&amp;D at Sonian.</b> Moved 900+ instances to serverless and cut
-            costs 40%+. Coined &ldquo;Empathy Driven Development.&rdquo;
+            A tool can pass every test and still be the wrong tool for the job. I built{" "}
+            <Link className="link" to="/projects/$slug" params={{ slug: "switchboard" }}>
+              Switchboard
+            </Link>{" "}
+            so I could replay a failed MCP call and find out what went wrong.
           </p>
-          <blockquote className="said">
-            <p>&ldquo;The team you build is more important than the product you build.&rdquo;</p>
-          </blockquote>
-          <Link to="/work" className="cta">
-            <span>Work with me: here&rsquo;s how I work &rarr;</span>
-          </Link>
+          <p>
+            With{" "}
+            <Link className="link" to="/projects/$slug" params={{ slug: "skillify" }}>
+              Skillify
+            </Link>
+            , I’m working on how teams share what they’ve taught their agents.
+          </p>
         </div>
         <div>
           <p>
-            By day I lead AI engineering at Chromatic, and I build too: AI, MCP and core services. I
-            see things through. Systems I designed, wrote and keep running, with the status stated
-            plainly.
+            I’ve spent more than 20 years writing software. I grew Procore’s UI team from 8 to 65+
+            engineers through its IPO and co-founded a startup that automated construction
+            purchasing.
           </p>
-          <blockquote className="said">
-            <p>&ldquo;I would rather publish a negative result than another feature.&rdquo;</p>
-          </blockquote>
+          <Link to="/work" className="cta">
+            <span>My work and experience &rarr;</span>
+          </Link>
         </div>
       </div>
       <Lakefront />

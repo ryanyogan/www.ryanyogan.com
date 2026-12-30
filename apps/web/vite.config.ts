@@ -3,10 +3,11 @@ import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import { siteIcons } from "./vite-plugin-icons";
-import { proseImages } from "./vite-plugin-images";
-import { ogImages } from "./vite-plugin-og";
-import { posts } from "./vite-plugin-posts";
+import { workSections } from "../../packages/shared/src/content.ts";
+import { siteIcons } from "./vite-plugin-icons.ts";
+import { proseImages } from "./vite-plugin-images.ts";
+import { ogImages } from "./vite-plugin-og.ts";
+import { posts } from "./vite-plugin-posts.ts";
 
 const localStateDir = process.env.LOCAL_STATE_DIR;
 const images = proseImages();
@@ -46,6 +47,17 @@ const everyPage =
 export default defineConfig(({ command, isPreview }) => ({
   define: {
     __BUILD_ID__: JSON.stringify(buildId),
+    __WORK_TIMELINE__: JSON.stringify(
+      workSections.map(({ label, roles }) => ({
+        label,
+        roles: roles.map(({ company, title, dates, summary }) => ({
+          company,
+          title,
+          dates,
+          summary,
+        })),
+      })),
+    ),
   },
   server: {
     port: 3000,
@@ -66,6 +78,8 @@ export default defineConfig(({ command, isPreview }) => ({
       build: {
         rolldownOptions: {
           output: {
+            // Keep the entry identifiable for deploy-smoke.sh across Vite releases.
+            entryFileNames: "assets/main-[hash].js",
             codeSplitting: { groups: [{ name: "app", test: everyPage }] },
           },
         },

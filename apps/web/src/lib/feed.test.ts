@@ -30,6 +30,7 @@ const xml = buildFeed([
   {
     slug: "newer",
     title: "Ships & <tags>",
+    author: "Ryan & Co.",
     excerpt: 'A "quoted" one',
     isoDate: "2026-09-10",
     html: body,
@@ -69,8 +70,17 @@ describe("absolutizeHtml", () => {
   it("leaves addresses that are already absolute alone", () => {
     expect(html).toContain('href="https://github.com/ryanyogan"');
     expect(html).toContain('href="mailto:a@example.com"');
+  });
+
+  it("resolves protocol-relative URLs, dot segments and query-only links on the site", () => {
     expect(absolutizeHtml('<img src="//cdn.example.com/a.png" alt="">', PAGE)).toBe(
-      '<img src="//cdn.example.com/a.png" alt="">',
+      '<img src="https://cdn.example.com/a.png" alt="">',
+    );
+    expect(absolutizeHtml('<a href="../projects/skillify">x</a>', PAGE)).toBe(
+      '<a href="https://ryanyogan.com/projects/skillify">x</a>',
+    );
+    expect(absolutizeHtml('<a href="?page=2&amp;q=a">x</a>', PAGE)).toBe(
+      `<a href="${PAGE}?page=2&amp;q=a">x</a>`,
     );
   });
 
@@ -92,12 +102,19 @@ describe("absolutizeHtml", () => {
   });
 });
 
-// The rules the W3C feed validator checks for RSS 2.0 with the Atom and content modules.
+// The rules the W3C feed validator checks for RSS 2.0.
 describe("buildFeed", () => {
-  it("declares RSS 2.0 and both namespaces it uses", () => {
+  it("declares RSS 2.0 and all namespaces it uses", () => {
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"')).toBe(true);
     expect(xml).toContain('xmlns:atom="http://www.w3.org/2005/Atom"');
     expect(xml).toContain('xmlns:content="http://purl.org/rss/1.0/modules/content/"');
+    expect(xml).toContain('xmlns:dc="http://purl.org/dc/elements/1.1/"');
+  });
+
+  it("credits each byline without requiring or guessing an email address", () => {
+    expect(element(items[0], "dc:creator")).toBe("Ryan &amp; Co.");
+    expect(element(items[1], "dc:creator")).toBeUndefined();
+    expect(xml).not.toContain("<author>");
   });
 
   it("has the required channel elements and a self link to the feed's own URL", () => {

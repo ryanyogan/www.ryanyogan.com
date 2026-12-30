@@ -177,7 +177,12 @@ const drawnInWebFont = (page: Page) =>
     };
     const none = width("monospace");
     return {
-      sans: width('"IBM Plex Sans Condensed", monospace') !== none,
+      // A local fallback can match the family name even when the site has not
+      // registered the face. Check both registration and the rendered metrics.
+      sans:
+        [...document.fonts].some(
+          (face) => face.family.replace(/["']/g, "") === "IBM Plex Sans Condensed",
+        ) && width('"IBM Plex Sans Condensed", monospace') !== none,
       serif: width('"Newsreader", monospace') !== none,
     };
   });

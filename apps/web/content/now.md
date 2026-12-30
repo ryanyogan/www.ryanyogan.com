@@ -1,25 +1,27 @@
 ---
-updated: "October 5, 2026"
+updated: "December 30, 2026"
 place: "Chicago"
 ---
 
-Work at Chromatic, software built with agents, an electronic drum kit, and a lot of time at hockey rinks. Here is what has my attention this fall.
+I build AI systems at Chromatic.
 
 ## Working on
 
-By day I lead AI engineering at Chromatic, and I build too: MCP servers for coding agents, the evaluation that tells us whether they work, and the core services underneath.
+At work I build MCP servers, evaluations and the services behind them. I want to know when an agent finishes the task a developer gave it, even when the individual tool calls all look fine.
 
-Outside work I build with agents. Two apps for my household came out of that this fall: one for coordination, and [Noodle](/projects/noodle), for the budget. I write the tickets and the decision records. This site was rebuilt the same way. It is quieter now.
+On my own time, [Switchboard](/projects/switchboard) lets me inspect and replay a failed call. [Skillify](/projects/skillify) takes on the other half of the problem. How do you get good instructions into every repo without losing the exceptions that make each one different?
 
-[Cook](https://github.com/ryanyogan/cook) is the newest thing: a warm end-to-end test runner for Phoenix apps. A daemon keeps a browser and a booted copy of the app running, so a run skips the slow parts and returns one JSON verdict that a person or an agent can act on. It is built agent-first: one run, one answer. It is an early prototype.
+I've been putting what I'm learning into [bits](/projects/bits). In one exercise you build a grader, compare its calls to a person's and work through the disagreements.
 
-[Lincoln](/projects/lincoln-project) has a result. I [designed the experiment in September](/writing/lincoln-six-months-later) and have now run it: the same local model under three conditions, judged on behavior. Full Lincoln did better than retrieval alone, so lived history changed what the agent did later.
+## Back to Remix
 
-Next on the list is tidying my GitHub down to the repos worth a visit.
+I built [Trellix](/projects/trellix) as a tribute to Ryan Florence's series and had some fun trying to make it look like Fizzy. I wrote about [why Remix 3 finally clicked for me](/writing/back-to-remix).
+
+At home we're using [Noodle](/projects/noodle) for the family budget. You can ask it where the money went. I still want to see the numbers.
 
 ## Drums
 
-I am learning the drums. Two months in, on an electronic kit, a few hours a day, and I am loving it.
+I am learning the drums. I have an electronic kit and I am loving it.
 
 I am learning with Drumeo and Musora. Both are on YouTube: here is [Drumeo's channel](https://www.youtube.com/@DrumeoOfficial), and here is [Musora's](https://www.youtube.com/@MusoraOfficial).
 
@@ -67,10 +69,10 @@ I am looking for people to think with on this.
 
 I run Omarchy, with vim keys in everything.
 
-Two of my performance patches landed upstream this fall: one decodes the wallpaper at screen size instead of shipped size, the other stops the agent usage widget from re-reading every transcript on every refresh. Two more are open.
+Two of my performance patches landed upstream this fall: one decodes the wallpaper at screen size instead of shipped size, the other stops the agent usage widget from re-reading every transcript on every refresh. I keep [notes on the patches](/projects/omarchy-upstream-patches).
 
 I wrote the Catppuccin Latte theme that ships with Omarchy last year. I redid it in September, and the refresh lives in its own repo now.
 
-I run [omarchythemes.dev](https://omarchythemes.dev), a site for Omarchy themes, and I have five plugins for the Omarchy bar. [Omatop](/projects/omatop), the system monitor, is the one other people send pull requests to.
+I run [Omarchy Themes](/projects/omarchy-themes), and I have five plugins for the Omarchy bar. [Omatop](/projects/omatop), the system monitor, is the one other people send pull requests to.
 
 I also got Affinity running on Omarchy and wrote down how.

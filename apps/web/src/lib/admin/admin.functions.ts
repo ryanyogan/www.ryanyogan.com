@@ -48,13 +48,13 @@ export const adminListProjects = createServerFn({ method: "GET" })
 /** One project with its body, or null. */
 export const adminGetProject = createServerFn({ method: "GET" })
   .middleware([adminRead])
-  .inputValidator((slug: string) => slugOf(slug))
+  .validator((slug: string) => slugOf(slug))
   .handler(({ data: slug }) => (slug ? getAnyProject(env.DB, slug) : null));
 
 /** Creates a manual project. This is the function a draft is created through. */
 export const adminCreateProject = createServerFn({ method: "POST" })
   .middleware([adminWrite])
-  .inputValidator((input: Record<string, unknown>) => input)
+  .validator((input: Record<string, unknown>) => input)
   .handler(async ({ data }): Promise<WriteResult> => {
     const checked = validateProjectInput(data);
     if (!checked.ok) return checked;
@@ -71,7 +71,7 @@ export const adminCreateProject = createServerFn({ method: "POST" })
  */
 export const adminUpdateProject = createServerFn({ method: "POST" })
   .middleware([adminWrite])
-  .inputValidator((input: Record<string, unknown>) => input)
+  .validator((input: Record<string, unknown>) => input)
   .handler(async ({ data }): Promise<WriteResult> => {
     const checked = validateProjectInput(data);
     if (!checked.ok) return checked;
@@ -94,7 +94,7 @@ export const adminUpdateProject = createServerFn({ method: "POST" })
 /** Moves a project one place within its group. */
 export const adminMoveProject = createServerFn({ method: "POST" })
   .middleware([adminWrite])
-  .inputValidator((input: { slug: string; direction: "up" | "down" }) => ({
+  .validator((input: { slug: string; direction: "up" | "down" }) => ({
     slug: slugOf(input?.slug),
     direction: input?.direction === "up" ? ("up" as const) : ("down" as const),
   }))
@@ -106,7 +106,7 @@ export const adminMoveProject = createServerFn({ method: "POST" })
 
 export const adminDeleteProject = createServerFn({ method: "POST" })
   .middleware([adminWrite])
-  .inputValidator((slug: string) => slugOf(slug))
+  .validator((slug: string) => slugOf(slug))
   .handler(async ({ data: slug }) => {
     const ok = slug ? await deleteProject(env.DB, slug) : false;
     if (ok) await purgeProjectPages(getRequest(), slug);
@@ -177,7 +177,7 @@ export type ImportResult =
 /** Creates an unpublished project from one public repo and returns its slug. */
 export const adminImportGithubRepo = createServerFn({ method: "POST" })
   .middleware([adminWrite])
-  .inputValidator((fullName: string) => (typeof fullName === "string" ? fullName : ""))
+  .validator((fullName: string) => (typeof fullName === "string" ? fullName : ""))
   .handler(async ({ data: fullName }): Promise<ImportResult> => {
     try {
       const config = githubConfig();
@@ -222,7 +222,7 @@ export type RefreshResult =
 /** Updates stars and last-push date of an imported project. No text is touched. */
 export const adminRefreshFromGithub = createServerFn({ method: "POST" })
   .middleware([adminWrite])
-  .inputValidator((slug: string) => slugOf(slug))
+  .validator((slug: string) => slugOf(slug))
   .handler(async ({ data: slug }): Promise<RefreshResult> => {
     const project = slug ? await getAnyProject(env.DB, slug) : null;
     if (!project?.repoFullName) {
@@ -250,7 +250,7 @@ export type DraftResult =
  */
 export const adminDraftWithAi = createServerFn({ method: "POST" })
   .middleware([adminWrite])
-  .inputValidator((slug: string) => slugOf(slug))
+  .validator((slug: string) => slugOf(slug))
   .handler(async ({ data: slug }): Promise<DraftResult> => {
     const project = slug ? await getAnyProject(env.DB, slug) : null;
     if (!project?.repoFullName) {
@@ -284,7 +284,7 @@ export const adminDraftWithAi = createServerFn({ method: "POST" })
  * these before their payload is parsed; add new admin functions here as well as giving
  * them `adminRead` / `adminWrite`.
  */
-export const adminFunctions = [
+export const adminFunctions: { url: string }[] = [
   adminListProjects,
   adminGetProject,
   adminCreateProject,

@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Camper, DrumKit } from "~/components/PageArt";
+import { Camper, DrumKit } from "~/components/art/NowArt";
 import { Prose } from "~/components/Prose";
 import { loadNowHtml, nowPage, nowSections } from "~/lib/content";
 import { staticOgImage } from "~/lib/og-images";
 import { WEBSITE_ID, absoluteUrl, isoDateTime, pageTitle, personRef, seo } from "~/lib/seo";
 
+const title = pageTitle("What I’m working on now");
 const description =
-  "What Ryan Yogan is doing now: work at Chromatic, building with agents, learning the drums, what he is listening to and reading, and a hockey family.";
+  "What Ryan Yogan is building and learning now, from coding agents at Chromatic to personal software projects, drums and family hockey.";
 
 // What a section gets besides its words, by the id of its heading (the heading's text in
 // lower case with hyphens). A section whose heading is renamed keeps its words and loses
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/now")({
   loader: () => loadNowHtml(),
   head: () =>
     seo({
-      title: pageTitle("Now"),
+      title,
       description,
       path: "/now",
       image: staticOgImage("/now"),
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/now")({
           "@type": "WebPage",
           "@id": absoluteUrl("/now"),
           url: absoluteUrl("/now"),
-          name: pageTitle("Now"),
+          name: title,
           description,
           dateModified: isoDateTime(nowPage.isoDate),
           author: personRef(),

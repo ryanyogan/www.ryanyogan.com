@@ -1,7 +1,7 @@
 ---
 title: "Lincoln"
-summary: "Continuously running cognitive substrate with a belief store"
-tagline: "A continuously running cognitive substrate on Elixir/OTP: supervised processes that keep thinking whether or not anyone is chatting, a belief store with confidence, provenance and revision history, and attention scoring that decides what gets thought about."
+summary: "An experiment in agent memory that taught me how easily a system can fool itself"
+tagline: "I built an agent that revises its beliefs as it learns. Six months in, I found it was counting its own reflections as new evidence."
 tech:
   - Elixir
   - OTP
@@ -17,11 +17,7 @@ statusLabel: "Running locally"
 order: 1
 ---
 
-Lincoln is not an agent that gets called. It is a process that exists.
-
-## What Lincoln Is
-
-A cognitive substrate built on the BEAM where beliefs replace flat memories, each thought is a first-class supervised OTP process, and the LLM is a tool the system uses rather than the thing the system is. Lincoln runs continuously whether or not anyone is talking to it, forms beliefs from observation, tracks confidence in those beliefs, and revises them when evidence demands it.
+Lincoln runs continuously on Elixir and OTP. Even when nobody is chatting with it, it can revisit an observation, weigh the evidence and change its mind. I can trace each revision back to its source.
 
 ## The Architecture
 
@@ -46,6 +42,8 @@ Six months in I audited my own claims. 98.9% of Lincoln's memories were self-ref
 ## Self-Modification, Off by Default
 
 Lincoln has access to its own source files and can analyze its implementation, generate candidate changes, and commit them to git after passing validation (format, lint, compilation, behavioral tests). This is opt-in and off by default. Passing those checks establishes that the code compiles and the tests pass. It does not establish that cognition improved.
+
+I went back through the first five commits and [wrote about what actually ran, what broke and why I keep coming back to System 3](/writing/a-third-system-for-lincoln).
 
 ## Status
 

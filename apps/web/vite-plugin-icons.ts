@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
 import type { Plugin } from "vite";
-import { type Bounds, ICON_PATHS, MARK, ico, iconSvg, placeMark } from "./src/lib/icon";
-import { OG_FONT_FAMILY } from "./src/lib/og/template";
+import { type Bounds, ICON_PATHS, MARK, ico, iconSvg, placeMark } from "./src/lib/icon.ts";
+import { OG_FONT_FAMILY } from "./src/lib/og/template.ts";
 
 /**
  * The site icon, drawn once per build from src/lib/icon.ts with the tools that draw the

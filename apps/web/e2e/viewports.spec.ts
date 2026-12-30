@@ -184,6 +184,17 @@ async function audit(page: Page, options: { post: boolean }): Promise<string[]> 
         problems.push(`${position} element over the h1: ${name(element)}`);
       }
     }
+    // 6. An SVG can stay inside its link but cover the title and summary in WebKit.
+    for (const link of document.querySelectorAll(".selection a")) {
+      const icon = link.querySelector("svg")!.getBoundingClientRect();
+      const copy = link.querySelector("div")!.getBoundingClientRect();
+      if (icon.width <= 0 || icon.right + 12 > copy.left) {
+        problems.push(`project illustration needs space beside the text: ${name(link)}`);
+      }
+      if (vw <= 600 && icon.width > 56) {
+        problems.push(`oversized project illustration: ${name(link)}`);
+      }
+    }
     return problems;
   }, options);
 }

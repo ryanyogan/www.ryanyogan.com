@@ -199,6 +199,8 @@ This maps directly to Steve's Dynamics axis: formation, evolution, forgetting. L
 
 ## Then It Started Making Pull Requests
 
+**December 30 correction.** [All five commits wrote to the wrong directory.](/writing/a-third-system-for-lincoln#five-commits) Four failed to parse.
+
 Lincoln has access to its own source files via a compile-time embedded `SelfAwareness` module. During evolution cycles, it analyzes its own implementation, identifies gaps, generates candidate improvements as Elixir code, and if they pass validation, commits them to git.
 
 The validation chain: `mix format`, `mix credo`, isolated compilation, behavioral test suite. Protected files like `mix.exs` and the supervisor tree are off-limits. Most evolution cycles produce zero commits. The guardrails work.

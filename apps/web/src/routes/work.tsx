@@ -1,16 +1,25 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { contactEmail, workSections } from "@repo/shared";
+import { contactEmail, type WorkRole } from "@repo/shared";
 import type { ReactNode } from "react";
-import { AgentLoop, OrgTree } from "~/components/PageArt";
+import { AgentLoop, OrgTree } from "~/components/art/WorkArt";
 import { PERSON_BIO, WEBSITE_ID, absoluteUrl, pageTitle, personNode, seo } from "~/lib/seo";
 import { staticOgImage } from "~/lib/og-images";
+
+// Vite supplies only the fields rendered here. The longer notes stay out of public bundles.
+declare const __WORK_TIMELINE__: {
+  label: string;
+  roles: Pick<WorkRole, "company" | "title" | "dates" | "summary">[];
+}[];
+
+const title = pageTitle("AI systems and engineering experience");
+const description =
+  "Ryan Yogan builds AI systems at Chromatic. Read about his work on coding agents, growing the UI team at Procore and co-founding an AI startup.";
 
 export const Route = createFileRoute("/work")({
   head: () =>
     seo({
-      title: pageTitle("Work"),
-      description:
-        "Work with Ryan Yogan. Here is how he likes to work: how he leads, what he has scaled, what he is building now, what he is open to, and a compact timeline.",
+      title,
+      description,
       path: "/work",
       image: staticOgImage("/work"),
       type: "profile",
@@ -23,7 +32,8 @@ export const Route = createFileRoute("/work")({
           "@type": "ProfilePage",
           "@id": absoluteUrl("/work"),
           url: absoluteUrl("/work"),
-          name: pageTitle("Work"),
+          name: title,
+          description,
           isPartOf: { "@id": WEBSITE_ID },
           mainEntity: personNode(),
         },
@@ -70,70 +80,22 @@ const scale: { from?: string; value: string; label: string }[] = [
   { value: "8", label: "people on the team I built and led as co-founder and CTO" },
 ];
 
-const arc: { when: string; title: string; body: string; quote?: string }[] = [
+const workExamples = [
   {
-    when: "2025 to Apr 2026",
-    title: "Study, then original work.",
-    body: "Sandboxed coding agents, Cloudflare Workflows and an LLM-from-scratch course. Then a memory agent, a shared memory layer over MCP, a published MCP server, and Lincoln: 140 commits in April alone.",
+    title: "Tool use at Chromatic",
+    body: "I build MCP servers and evaluations for coding agents. A server can return a perfectly valid response to the wrong question. I care about whether the agent picked the right tool, passed the right arguments and finished the task.",
   },
   {
-    when: "May to Jul 2026",
-    title: "A coding agent, twice.",
-    body: "I built my own terminal coding agent from first principles, twice.",
+    title: "Agent memory",
+    body: "When I audited Lincoln, 98.9% of its memories were reflections it had written itself. Each repetition made a belief look better supported. I changed the update rule so a reflection couldn’t raise confidence, then published the correction.",
+    slug: "lincoln-project",
+    link: "How Lincoln works",
   },
   {
-    when: "Jun 2026",
-    title: "Joined Chromatic.",
-    body: "I lead AI engineering and still write code: MCP servers that let coding agents work with a product, evaluation of whether an agent finishes a workflow, core services, and observability.",
-  },
-  {
-    when: "Aug 2026",
-    title: "The Linux desktop.",
-    body: "Five plugins for the bar in Omarchy, the Linux setup I run. Since then two performance patches have landed upstream with credit, and a gallery of themes is live at omarchythemes.dev.",
-  },
-  {
-    when: "Sep 2026",
-    title: "The audit.",
-    body: "I went back to Lincoln and published an audit of my own claims.",
-    quote: "I would rather publish a negative result than another feature.",
-  },
-  {
-    when: "Sep to Oct 2026",
-    title: "Building with agents.",
-    body: "Two household apps and this site. I write the tickets and the decision records, and agents do the building.",
-  },
-  {
-    when: "Oct 2026",
-    title: "Cook.",
-    body: "A warm end-to-end test runner for Phoenix apps, and an early prototype. It keeps a browser and the app running so a run skips the slow start, then returns one verdict a person or an agent can act on.",
-  },
-];
-
-const themes = [
-  "agent memory and persistence",
-  "MCP",
-  "durable background execution",
-  "cost-aware model routing",
-  "agent-driven development",
-  "test tooling built for agents",
-];
-
-const offers: { label: string; title: string; detail?: string; basis: string }[] = [
-  {
-    label: "Advising",
-    title: "Teams building agent systems",
-    basis: "Lincoln, Nexus, Pneuma",
-  },
-  {
-    label: "Fractional",
-    title: "Engineering leadership",
-    basis: "8 to 65+ engineers, 700+ interviews, 50+ hires, a team of 8 as CTO",
-  },
-  {
-    label: "Builds",
-    title: "A small number of builds",
-    detail: "MCP servers, agent memory, Cloudflare-native AI products.",
-    basis: "Fizzy Do MCP, Nexus, Level Up",
+    title: "Coding from the terminal",
+    body: "I built a coding agent twice to understand where to put the controls. In Pneuma’s plan mode, the model never receives the tools that can edit files. The harness enforces the boundary.",
+    slug: "pneuma",
+    link: "Inside Pneuma",
   },
 ];
 
@@ -142,17 +104,47 @@ function WorkPage() {
     <main id="main" className="wrap">
       <section className="phead" aria-labelledby="work-h">
         <div>
-          <div className="kicker">Work &middot; More a manual than a resume</div>
-          <h1 id="work-h">Work with me.</h1>
+          <div className="kicker">Work &middot; Twenty years in</div>
+          <h1 id="work-h">What I work on.</h1>
           <p className="lede">
-            Here&rsquo;s how I like to work. How I lead, what I have scaled, what I am building now,
-            and what I am open to. The timeline comes last.
+            I’m a Senior Staff Engineer at Chromatic. I build AI systems for developers. Before
+            that, I grew the UI team at Procore through its IPO and co-founded a company that used
+            AI to automate purchase orders for construction teams.
           </p>
         </div>
         <OrgTree />
       </section>
 
-      <Chapter index={0} note="I call the approach Empathy Driven Development, a term I coined.">
+      <Chapter
+        index={2}
+        note="The question I keep coming back to is how to tell when an agent got the job done."
+      >
+        <div className="now">
+          <ol className="arc">
+            {workExamples.map((example) => (
+              <li key={example.title}>
+                <h3 className="h-m">{example.title}</h3>
+                <p>
+                  {example.body}{" "}
+                  {example.slug && (
+                    <Link to="/projects/$slug" params={{ slug: example.slug }} className="link">
+                      {example.link}
+                    </Link>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <AgentLoop />
+        </div>
+        <p className="after">
+          <Link to="/projects" className="cta">
+            <span>More projects &rarr;</span>
+          </Link>
+        </p>
+      </Chapter>
+
+      <Chapter index={0} note="These are the things I try to get right when I run a team.">
         <ol className="prin">
           {principles.map((p) => (
             <li key={p.heading}>
@@ -185,50 +177,13 @@ function WorkPage() {
         </dl>
       </Chapter>
 
-      <Chapter
-        index={2}
-        note="Twenty years of scaling orgs; the last two spent deep in agent memory, MCP, and durable AI workflows."
-      >
-        <div className="now">
-          <ol className="arc">
-            {arc.map((a) => (
-              <li key={a.when}>
-                <span className="when">{a.when}</span>
-                <p>
-                  <b>{a.title}</b> {a.body}
-                  {a.quote && <> &ldquo;{a.quote}&rdquo;</>}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <AgentLoop />
-        </div>
-        <p className="after">
-          Recurring themes: {themes.slice(0, -1).join(", ")}, and {themes.at(-1)}.
+      <Chapter index={3}>
+        <p>
+          I’m interested in hands-on engineering work on coding agents, the tools they use and the
+          tests that tell us when they’ve gone wrong. I like working directly with the people who
+          hit those failures, then shipping the fix with the team.
         </p>
-        <p className="after">
-          Lincoln's September experiment has run, and lived history helped. GitHub contributions
-          more than doubled year over year.{" "}
-          <Link to="/projects" className="link">
-            The rest is on the Projects page &rarr;
-          </Link>
-        </p>
-      </Chapter>
-
-      <Chapter index={3} note="Three kinds of work, each based on something I have done.">
-        <ul className="offers">
-          {offers.map((o) => (
-            <li key={o.label}>
-              <span className="k">{o.label}</span>
-              <span className="t">
-                {o.title}
-                {o.detail && <>: {o.detail}</>}
-              </span>
-              <span className="b">Based on: {o.basis}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="after">Say hello. Tell me what you are building and where it is stuck.</p>
+        <p className="after">If that sounds familiar, tell me what you’re building.</p>
         <p>
           <a className="mail" href={`mailto:${contactEmail}`}>
             <span>{contactEmail}</span>
@@ -236,8 +191,8 @@ function WorkPage() {
         </p>
       </Chapter>
 
-      <Chapter index={4} note="Company, title, years, one line each.">
-        {workSections.map((section) => (
+      <Chapter index={4}>
+        {__WORK_TIMELINE__.map((section) => (
           <div key={section.label} className="tl">
             <h3>{section.label}</h3>
             <ol>

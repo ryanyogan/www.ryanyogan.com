@@ -1,23 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Sheet } from "~/components/PageArt";
+import { Sheet } from "~/components/art/Sheet";
 import { ViewCount, useViewCounts } from "~/components/ViewCount";
 import { writingPosts } from "~/lib/content";
 import type { WritingPost } from "~/lib/content";
 import { collectionNode, pageTitle, seo } from "~/lib/seo";
 import { staticOgImage } from "~/lib/og-images";
 
-const description = "Build logs, one retraction, and what I learned running teams.";
+const title = pageTitle("Writing on AI agents and engineering");
+const description =
+  "Ryan Yogan writes about building coding agents, testing memory in Lincoln, working with Remix and Elixir, and building software teams.";
 
 export const Route = createFileRoute("/writing/")({
   head: () =>
     seo({
-      title: pageTitle("Writing"),
+      title,
       description,
       path: "/writing",
       image: staticOgImage("/writing"),
       graph: [
         collectionNode({
-          name: pageTitle("Writing"),
+          name: title,
           description,
           path: "/writing",
           items: writingPosts.map((post) => ({ name: post.title, path: `/writing/${post.slug}` })),
@@ -50,8 +52,8 @@ function WritingPage() {
           <div className="kicker">Writing</div>
           <h1 id="wr-h">Build logs, one retraction, and what I learned running teams.</h1>
           <p className="lede">
-            Newest first, grouped by year. The 2026 posts are build logs for projects on this site.
-            The 2024 posts cover teams, startups and embedded work.
+            I write about the bugs I get stuck on, the experiments that change my mind and the
+            people I’ve built software with.
           </p>
           <p className="lab wr-count">
             {writingPosts.length} posts &middot; <a href="/rss.xml">RSS</a>

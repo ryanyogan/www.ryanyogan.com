@@ -64,7 +64,7 @@ export const fetchSitemapProjects = createServerFn({ method: "GET" }).handler(()
  * needs no parser in the browser.
  */
 export const fetchProject = createServerFn({ method: "GET" })
-  .inputValidator((slug: string) => slug)
+  .validator((slug: string) => slug)
   .handler(async ({ data: slug }) => {
     const [project, all] = await guarded(() =>
       Promise.all([getPublishedProject(env.DB, slug), listPublishedProjects(env.DB)]),

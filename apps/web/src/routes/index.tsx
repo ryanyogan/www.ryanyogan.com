@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "~/components/home/Hero";
 import { OffTheClock } from "~/components/home/OffTheClock";
 import { OpenTo } from "~/components/home/OpenTo";
+import { SelectedProjects } from "~/components/home/SelectedProjects";
 import { ProjectIndex } from "~/components/home/ProjectIndex";
 import { LatestWriting } from "~/components/home/WritingList";
 import { PROJECT_PAGE_CACHE, fetchProjects } from "~/lib/projects.functions";
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-/** Every list on Home shows this many rows and one link to the rest. */
+/** Rows in the writing and archive columns. */
 const HOME_ROWS = 3;
 
 function HomePage() {
@@ -30,6 +31,7 @@ function HomePage() {
   return (
     <main id="main" className="wrap home">
       <Hero />
+      <SelectedProjects projects={projects} />
       <div className="cols3 band">
         <LatestWriting limit={HOME_ROWS} />
         <ProjectIndex projects={projects} limit={HOME_ROWS} />

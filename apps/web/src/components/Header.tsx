@@ -74,9 +74,7 @@ export function Header() {
           </div>
           <p className="mast-ear mast-ear--right">
             <span className="kicker">Now</span>
-            <span className="mast-now">
-              Leading AI engineering at Chromatic. Building agent memory, MCP and durable workflows.
-            </span>
+            <span className="mast-now">I build AI systems at Chromatic.</span>
             <Link to="/now">The now page &rarr;</Link>
           </p>
         </div>

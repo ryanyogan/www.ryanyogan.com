@@ -284,6 +284,25 @@ test("llms.txt is short, links every post and states nothing private", async ({ 
 
 // --- Preview images -------------------------------------------------------------------------
 
+test("HEAD returns the published resources' MIME types and honours missing content", async ({
+  request,
+}) => {
+  for (const [path, type] of [
+    ["/sitemap.xml", "application/xml"],
+    ["/rss.xml", "application/rss+xml"],
+    ["/og/projects/lincoln-project.png?v=1", "image/png"],
+  ]) {
+    const head = await request.head(path, { maxRedirects: 0 });
+    expect(head.status(), path).toBe(200);
+    expect(head.headers()["content-type"], path).toContain(type);
+    expect((await head.body()).length, path).toBe(0);
+    const get = await request.get(path, { maxRedirects: 0 });
+    expect(head.headers()["content-type"], path).toBe(get.headers()["content-type"]);
+  }
+  expect((await request.head(`/og/projects/${draft.slug}.png`)).status()).toBe(404);
+  expect((await request.head(`${BROKEN_ORIGIN}/sitemap.xml`)).status()).toBe(503);
+});
+
 test("every public route names a 1200x630 PNG preview image that exists", async ({ request }) => {
   const seen = new Map<string, string>();
   for (const route of publicRoutes) {
@@ -388,9 +407,19 @@ test("every public route has the full set of head tags for its type", async ({ r
     expect(meta(body, "og:title").length, route).toBeGreaterThan(3);
     expect(meta(body, "og:description"), route).toBe(meta(body, "description"));
     expect(meta(body, "og:image"), route).toMatch(/^https:\/\/ryanyogan\.com\//);
-    expect(metaAll(body, "robots"), route).toEqual([]);
+    expect(metaAll(body, "robots"), route).toEqual(["max-image-preview:large"]);
+    expect(meta(body, "twitter:title"), route).toBe(meta(body, "og:title"));
+    expect(meta(body, "twitter:description"), route).toBe(meta(body, "description"));
 
     const isPost = route.startsWith("/writing/");
+    const author = meta(body, "author");
+    expect(author, route).toMatch(/^[^#]/);
+    if (isPost) {
+      const byline = body.match(/<p class="lab post-meta">([\s\S]*?)<\/p>/)?.[1];
+      expect(byline, route).toContain(author);
+    } else {
+      expect(author, route).toBe("Ryan Yogan");
+    }
     const type = isPost ? "article" : route === "/work" ? "profile" : "website";
     expect(meta(body, "og:type"), route).toBe(type);
     if (isPost) {
@@ -537,6 +566,7 @@ test("Home says the name before its h1, as the first words of the page's content
   const above = body.slice(header, body.indexOf("<h1", header));
   expect(above).toMatch(/<a [^>]*class="mast-name[^"]*"[^>]*>Ryan Yogan<\/a>/);
   const words = textOf(above.slice(above.indexOf(">") + 1));
+  expect(words).toContain("I build AI systems at Chromatic.");
   expect(words).toMatch(
     /^Vol\. 8 · Chicago, IL \w+, \w+ \d+, \d{4} 41\.88 N, 87\.63 W \| Engineering leader ?Agent builder ?Hockey dad ?Ryan Yogan/,
   );
@@ -571,9 +601,9 @@ test("/work has one paragraph about the person that can be quoted as it stands",
   expect(found).toHaveLength(1);
   const bio = textOf(found[0]);
   // Third person, with the name, the role, what he builds, the years and the city.
-  expect(bio.startsWith("Ryan Yogan leads engineering teams")).toBe(true);
-  expect(bio).toMatch(/agent systems/);
-  expect(bio).toMatch(/Twenty years/);
+  expect(bio.startsWith("Ryan Yogan builds AI systems at Chromatic")).toBe(true);
+  expect(bio).toMatch(/coding agents/);
+  expect(bio).toMatch(/20 years/);
   expect(bio).toMatch(/Chicago/);
   expect(bio).not.toMatch(/\b(I|my|me)\b/i);
   expect(bio.length).toBeLessThan(400);
@@ -671,6 +701,8 @@ test("every project is source code when it has a repository, with a breadcrumb",
     const work = graph.find((node) => node["@type"] !== "BreadcrumbList") as Node;
     types.add(work["@type"]);
     expect(work.url, route).toBe(`${SITE_URL}${route}`);
+    expect(work["@id"], route).toBe(`${SITE_URL}${route}#project`);
+    expect(work.mainEntityOfPage, route).toEqual({ "@type": "WebPage", "@id": work.url });
     expect((work.name as string).length, route).toBeGreaterThan(0);
     expect((work.description as string).length, route).toBeGreaterThan(20);
     expect((work.author as Node).name, route).toBe("Ryan Yogan");

@@ -20,10 +20,10 @@ function buildLlmsTxt(): string {
 
 ## Pages
 
-- [Work](${absoluteUrl("/work")}): how he likes to work, how he leads, what he has scaled, what he is building now, what he is open to, and a timeline
-- [Now](${absoluteUrl("/now")}): what he is working on and thinking about, with the date it was last updated
-- [Projects](${absoluteUrl("/projects")}): everything he has built, with its real status
-- [Writing](${absoluteUrl("/writing")}): all posts
+- [Work](${absoluteUrl("/work")}) covers AI systems, software teams and Ryan's career timeline.
+- [Now](${absoluteUrl("/now")}) describes his current work and interests.
+- [Projects](${absoluteUrl("/projects")}) lists tools for coding agents, MCP servers, desktop software and personal apps, with links to public code and demos.
+- [Writing](${absoluteUrl("/writing")}) collects build logs, experiments and essays on engineering teams.
 - [RSS feed](${absoluteUrl("/rss.xml")})
 - [Sitemap](${absoluteUrl("/sitemap.xml")})
 

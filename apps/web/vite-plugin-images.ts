@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { basename, extname, join } from "node:path";
 import sharp from "sharp";
 import type { Plugin } from "vite";
-import type { ProseImages } from "./src/lib/markdown";
+import type { ProseImages } from "./src/lib/markdown.ts";
 
 /**
  * The pictures in public/images, for prose. Each PNG or JPEG there is measured and encoded

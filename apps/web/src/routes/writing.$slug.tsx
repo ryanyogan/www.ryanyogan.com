@@ -31,6 +31,7 @@ export const Route = createFileRoute("/writing/$slug")({
     return seo({
       title: pageTitle(post.title),
       ogTitle: post.title,
+      author: post.author,
       description: post.excerpt,
       path,
       image,

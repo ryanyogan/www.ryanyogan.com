@@ -191,7 +191,7 @@ function ImportFromGithub() {
                         to="/admin/projects/$slug"
                         params={{ slug }}
                         className="adm-btn"
-                        aria-label={`Edit the project imported from ${repo.name}`}
+                        aria-label={`Edit project imported from ${repo.name}`}
                       >
                         Edit project
                       </Link>
@@ -200,7 +200,11 @@ function ImportFromGithub() {
                         type="button"
                         className="adm-btn adm-btn-primary"
                         disabled={busy !== ""}
-                        aria-label={`Import ${repo.name} as a draft`}
+                        aria-label={
+                          busy === repo.fullName
+                            ? `Importing... ${repo.name}`
+                            : `Import as draft: ${repo.name}`
+                        }
                         onClick={() => importRepo(repo.fullName)}
                       >
                         {busy === repo.fullName ? "Importing..." : "Import as draft"}

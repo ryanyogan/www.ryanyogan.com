@@ -1,15 +1,15 @@
 ---
 title: "Yogan Hockey"
-summary: "Real-time NHL dashboard that also tracks my brother's pro stats in Germany"
-tagline: "Every hockey season my family gathers around screens. I wanted a fast, clean way to follow the season, so I built a real-time NHL dashboard on Phoenix LiveView that also tracks my brother's pro stats in Germany."
+summary: "Live NHL scores, game replays and a model that has to pick a winner before puck drop"
+tagline: "I built a scoreboard for my hockey family. Now we get to keep score on the model, too."
 tech:
-  - Elixir
-  - Phoenix LiveView
-  - GenServers
-  - ETS
-  - Fly.io
-github: "https://github.com/ryanyogan/yogan_hockey"
-live: "https://yogan-hockey.fly.dev"
+  - TypeScript
+  - TanStack Start
+  - Durable Objects
+  - D1
+  - Workers AI
+github: "https://github.com/ryanyogan/yogan-hockey-2026"
+live: "https://hockey.yogan.dev"
 year: "2026"
 featured: true
 group: for-people-i-know
@@ -17,25 +17,26 @@ status: live
 order: 1
 ---
 
-A live NHL scores and stats dashboard, with a dedicated tracker for my brother Andrew's season in Germany's DEL2. Pages update without a refresh. It runs on a single small Fly.io machine.
+Before puck drop, a model picks the winner, gives a probability and explains its pick. Once the game ends, the final score decides whether it was right. The season record is on [the dashboard](https://hockey.yogan.dev).
 
-## Features
+## One game, one feed
 
-- **Live NHL scores**, polled every 30 seconds
-- **Standings and team pages**, refreshed every five minutes
-- **Player stats**
-- **Andrew's DEL2 tracker**, a section for my brother's pro season in Germany, read from Elite Prospects every five minutes
+If ten of us are watching the same game, we only need to ask ESPN for the score once. A Durable Object per game polls while someone is watching and pushes updates to everyone connected. After the final horn, D1 stores the plays so the same page can replay the game.
 
-## Three GenServers
+The [prediction code](https://github.com/ryanyogan/yogan-hockey-2026/blob/main/apps/web/agents/prediction.ts) checks the shape of the answer, retries once and has a fallback model. A daily cap bounds the number of calls.
+
+## The original LiveView app
+
+I built the [first version](https://github.com/ryanyogan/yogan_hockey) in Elixir to follow the NHL and my brother Andrew's season in Germany's DEL2. It ran on one small Fly.io machine.
+
+### Three GenServers
 
 The supervision tree has three polling processes. LiveScoresServer polls live scores every 30 seconds. TeamsServer polls teams and standings every five minutes. YoganStatsServer polls Andrew's stats every five minutes and backs off on failure. Each one owns a single concern, crashes on its own, and is restarted by its supervisor.
 
 The NHL data comes from ESPN's public endpoints.
 
-## ETS Instead of Redis
+### ETS instead of Redis
 
 Each GenServer writes what it fetched into ETS (Erlang Term Storage), and Phoenix PubSub pushes the change to every connected LiveView. Reads happen in-process, with no network hop and no external cache. For one node that is enough.
 
-## Status
-
-Live at [yogan-hockey.fly.dev](https://yogan-hockey.fly.dev), on one shared-CPU Fly.io machine with 512 MB of memory.
+The original is still at [yogan-hockey.fly.dev](https://yogan-hockey.fly.dev), on one shared-CPU Fly.io machine with 512 MB of memory.

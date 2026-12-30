@@ -1,10 +1,11 @@
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "./seo";
+import { SITE_DESCRIPTION, SITE_NAME, absoluteUrl } from "./seo";
 
 export const RSS_PATH = "/rss.xml";
 
 export interface FeedPost {
   slug: string;
   title: string;
+  author?: string;
   excerpt: string;
   /** YYYY-MM-DD publication day. */
   isoDate: string;
@@ -43,10 +44,10 @@ const URL_ATTRIBUTE = /(\s)(href|src|srcset)="([^"]*)"/g;
 const HAS_SCHEME = /^[a-z][a-z0-9+.-]*:/i;
 
 function resolve(url: string, pageUrl: string): string {
-  if (!url || HAS_SCHEME.test(url) || url.startsWith("//")) return url;
-  if (url.startsWith("#")) return `${pageUrl}${url}`;
-  if (url.startsWith("/")) return `${SITE_URL}${url}`;
-  return `${pageUrl.slice(0, pageUrl.lastIndexOf("/") + 1)}${url}`;
+  if (HAS_SCHEME.test(url)) return url;
+  // A reader may be viewing this on a different origin or through a custom scheme.
+  // Resolve query-only links, parent directories and protocol-relative URLs as a browser would.
+  return URL.canParse(url, pageUrl) ? new URL(url, pageUrl).href : url;
 }
 
 /**
@@ -80,7 +81,7 @@ export function buildFeed(posts: readonly FeedPost[]): string {
     .map((post) => {
       const url = absoluteUrl(`/writing/${post.slug}`);
       return `    <item>
-      <title>${escapeXml(post.title)}</title>
+      <title>${escapeXml(post.title)}</title>${post.author ? `\n      <dc:creator>${escapeXml(post.author)}</dc:creator>` : ""}
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <description>${escapeXml(post.excerpt)}</description>
@@ -93,7 +94,7 @@ export function buildFeed(posts: readonly FeedPost[]): string {
   const newest = posts[0];
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
   <channel>
     <title>${escapeXml(SITE_NAME)}</title>
     <link>${absoluteUrl("/writing")}</link>

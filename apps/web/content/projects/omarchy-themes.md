@@ -1,7 +1,7 @@
 ---
 title: "Omarchy Themes"
-summary: "An independent gallery of Omarchy themes"
-tagline: "An independent gallery of Omarchy themes. Try a palette in the browser, rate the community favorites, build your own in the studio, and install it on your desktop."
+summary: "Try a Linux desktop theme for 90 seconds with automatic rollback."
+tagline: "An independent Omarchy theme gallery. Preview a palette in the browser, try it on your desktop and keep it or let the previous theme return."
 tech:
   - TanStack Start
   - Cloudflare Workers
@@ -13,22 +13,16 @@ status: live
 order: 2
 ---
 
-An independent gallery of themes for Omarchy, live at [omarchythemes.dev](https://omarchythemes.dev). It is not run by the Omarchy project.
+I can love a screenshot and hate writing code in the terminal it shows. The first thing I want to know about a theme is whether I can read my own desktop with it.
 
-## What Is On It
+## Two ways to try a theme
 
-- **Themes.** Search and filter the collection, click a theme to see it on a simulated desktop, and wear its palette across the whole site.
-- **Backgrounds.** Every wallpaper in the catalog on one page, credited to the theme it came from.
-- **Leaderboard.** Rankings from anonymous ratings.
-- **Studio.** Build a palette, check its contrast, and get an install command for it.
-- **Docs.** How an Omarchy theme is put together and how to publish one.
+Pick a palette in the [gallery](https://omarchythemes.dev) and the whole site wears it. Open the simulated desktop to see how the windows, terminal and wallpaper work together.
 
-On October 4, 2026 the site listed 170 themes and 812 backgrounds.
+On Omarchy, an optional companion lets you try the theme on the machine itself. You have 90 seconds to keep it. If you do nothing, the previous theme comes back. That last part matters most when the new colors make the controls hard to read.
 
-## How It Is Built
+## Finding it again
 
-TanStack Start on Cloudflare Workers, with the catalog in D1.
+The gallery keeps search, filters, sorting and layout in the URL. Send someone a filtered list and the server renders the same selection for them. The studio lets you edit colors and check contrast.
 
-## Status
-
-Live. The source is private.
+I also maintain [Catppuccin Latte](/projects/omarchy-catppuccin-latte) and build [plugins for the Omarchy bar](/projects/omarchy-plugins). The gallery is independent of the Omarchy project.

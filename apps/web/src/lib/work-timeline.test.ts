@@ -58,7 +58,7 @@ describe("work timeline", () => {
 
   it("says only what the owner has said about the current role", () => {
     expect(roles[0]).toMatchObject({
-      summary: "Lead AI engineering and build too: AI, MCP and core services.",
+      summary: "I build MCP servers, evaluations for coding agents and the services behind them.",
       description: "",
       highlights: [],
     });

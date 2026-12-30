@@ -206,7 +206,9 @@ function measure(page: Page) {
     const one = (selector: string) => prose.querySelector<HTMLElement>(selector)!;
     const all = (selector: string) => [...prose.querySelectorAll<HTMLElement>(selector)];
     const box = (element: Element) => element.getBoundingClientRect();
-    const vw = document.documentElement.clientWidth;
+    // Chromium may reserve a scrollbar gutter even with the scrollbar hidden.
+    // The full-bleed block ends at the edge of the usable page.
+    const vw = document.body.getBoundingClientRect().width;
     const body = px(css(prose).fontSize);
 
     const outside: string[] = [];
@@ -230,7 +232,7 @@ function measure(page: Page) {
       vw,
       body,
       outside,
-      pageWidth: document.documentElement.scrollWidth,
+      pageWidth: document.body.scrollWidth,
       column: { left: box(prose).left, right: box(prose).right, width: box(prose).width },
       p: {
         left: box(p).left,

@@ -1,13 +1,13 @@
 ---
 title: "Noodle"
-summary: "Household budgeting for a family of four"
-tagline: "Household budgeting for my family of four: a plan for each month, and both parents see the same numbers. TanStack Start on Cloudflare Workers, built with agent-driven development."
+summary: "A family budget where the model picks the tool and code does the math."
+tagline: "Noodle keeps our family budget in sync on the web and iPhone. Ask a question in plain English and check the figures behind the answer."
 tech:
   - TanStack Start
   - Cloudflare Workers
   - D1
   - Drizzle
-  - Clerk
+  - Workers AI
 github: "https://github.com/ryanyogan/noodle"
 live: "https://noodle.yogan.dev"
 year: "2026"
@@ -16,20 +16,16 @@ status: live
 order: 2
 ---
 
-Noodle is the budget app for my household: two parents, two kids. Once a month we decide where the take-home pay goes, and after that both of us see the same numbers, on a phone or at a desk.
+In our family of four, we make a plan for the month. A week later, standing in a grocery store, the question is a lot smaller. How much do we have left for groceries?
 
-It is live at [noodle.yogan.dev](https://noodle.yogan.dev). The app sits behind a sign-in, because it is for my family. The source is public.
+## Who gets to do the math?
 
-## How It Is Built
+In Noodle, the language model can pick a tool. The budget code computes the answer, and the app shows the figures alongside the explanation. The same inputs have to produce the same total every time. I can test that part without calling a model.
 
-- A TanStack Start app on Cloudflare Workers, with D1 for data and Clerk for sign-in
-- The money math lives in its own package with no I/O, so it can be tested on its own
-- A Drizzle schema with queries scoped to the household
-- Unit tests, and a Playwright suite that runs against a local Worker and a local D1
-- CI deploys on a push to `main` once the checks pass
+I wrote down [the decision behind Ask](https://github.com/ryanyogan/noodle/blob/main/docs/adr/0012-workers-ai-through-ai-gateway-for-ask.md).
 
-## How It Was Made
+## A person gets the last word
 
-With agent-driven development. The first week, September 28 to October 4, 2026, was more than 500 commits and 34 architecture decision records.
+If the app is unsure how to categorize a purchase, it goes to review. Here's a more interesting case. Say I deliberately put a purchase back in the review queue. The background job that retries uncertain transactions has to leave that one alone. Otherwise the next retry silently undoes my decision.
 
-My other household app is still private. It is described under [Family apps](/projects/family-apps).
+The app requires sign-in. The [documentation](https://noodle.yogan.dev/docs) and source are public.

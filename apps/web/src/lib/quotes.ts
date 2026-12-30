@@ -76,7 +76,7 @@ export function typographicQuotes(text: string): string {
 
     if (ch === '"') {
       if (isDigit(before) && !double) continue;
-      const opens = left === right ? !double : left;
+      const opens: boolean = left === right ? !double : left;
       out[i] = opens ? OPEN_DOUBLE : CLOSE_DOUBLE;
       double = opens;
       continue;
@@ -95,7 +95,7 @@ export function typographicQuotes(text: string): string {
       }
     }
     if (isDigit(before) && !single) continue;
-    const opens = left === right ? !single : left;
+    const opens: boolean = left === right ? !single : left;
     out[i] = opens ? OPEN_SINGLE : CLOSE_SINGLE;
     single = opens;
   }

@@ -2,26 +2,27 @@ import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { contactEmail, projectGroups } from "@repo/shared";
 import type { ProjectStatus } from "@repo/shared";
-import { StatusMarks } from "~/components/PageArt";
+import { StatusMarks } from "~/components/art/StatusMarks";
 import { StatusPill } from "~/components/StatusPill";
 import { PROJECT_PAGE_CACHE, fetchProjects } from "~/lib/projects.functions";
 import { collectionNode, pageTitle, seo } from "~/lib/seo";
 import { staticOgImage } from "~/lib/og-images";
 
+const title = pageTitle("Projects in AI, developer tools and Linux");
 const description =
-  "Agent memory, MCP servers, durable AI workflows and desktop tools. Everything I've built, with its real status.";
+  "Explore Ryan Yogan’s projects in coding agents, MCP, agent memory and the Omarchy desktop. Read how each one works and find live demos and source code.";
 
 export const Route = createFileRoute("/projects/")({
   // loaderData is missing when the loader failed (a 500): the page then has no item list.
   head: ({ loaderData }) =>
     seo({
-      title: pageTitle("Projects"),
+      title,
       description,
       path: "/projects",
       image: staticOgImage("/projects"),
       graph: [
         collectionNode({
-          name: pageTitle("Projects"),
+          name: title,
           description,
           path: "/projects",
           items: (loaderData ?? []).map((project) => ({
@@ -64,11 +65,11 @@ function ProjectsPage() {
     <main id="main" className="wrap">
       <section className="phead" aria-labelledby="proj-h">
         <div>
-          <div className="kicker">Projects &middot; The build side, in full</div>
-          <h1 id="proj-h">Everything I&rsquo;ve built, with its real status.</h1>
+          <div className="kicker">Projects &middot; Field notes</div>
+          <h1 id="proj-h">What I’ve been building.</h1>
           <p className="lede">
-            Live means you can open it. Prototype means prototype. Private means I will describe it
-            and not link it. Retired means I stopped working on it. Nothing here is rounded up.
+            Tools I use at my desk, software for my family and a few experiments that changed how I
+            think about AI. Each project has notes on how it works and what you can try.
           </p>
           <div role="group" aria-label="Filter projects by status" className="pick">
             <span>Show</span>
@@ -126,10 +127,10 @@ function ProjectsPage() {
             I&rsquo;d be glad to hear about it.
           </h2>
           <p className="after">
-            I take on a small number of builds: MCP servers, agent memory, and Cloudflare-native AI
-            products.{" "}
+            I’m especially interested in debugging the gap between a passing test and a useful
+            coding agent.{" "}
             <Link to="/work" hash="work-open" className="link">
-              The full list of what I&rsquo;m open to &rarr;
+              What I’m interested in &rarr;
             </Link>
           </p>
           <p>

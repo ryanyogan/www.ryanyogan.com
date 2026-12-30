@@ -62,10 +62,8 @@ test("leaving a page while its route chunk is still loading does not reload it",
 // What the reload is for: after a deploy, a tab opened before it asks for chunk names that no
 // longer exist. The page reloads once, gets the new build's HTML, and works.
 //
-// A real reload names new chunks. Here the name is the same, and WebKit does not ask again for
-// a script that failed in the document it is reloading, so the import fails a second time.
-// That shows the other half instead: the second failure is thrown, not answered with another
-// reload.
+// Some WebKit versions remember a failed import through the reload. Others fetch the
+// chunk again and hydrate successfully. Neither case should trigger a third navigation.
 test("a route chunk that is gone reloads the page once, and no more than once", async ({
   page,
   browserName,
@@ -80,15 +78,18 @@ test("a route chunk that is gone reloads the page once, and no more than once", 
   await expect.poll(() => requested).toEqual(["/projects", "/projects"]);
 
   const thrown = "Importing a module script failed";
-  if (browserName === "webkit") {
-    await expect.poll(() => consoleErrors.some((error) => error.includes(thrown))).toBe(true);
-  } else {
-    // Hydrated: React has attached to the heading the route chunk draws.
-    await page.waitForFunction(() => {
-      const h1 = document.querySelector("h1");
-      return Boolean(h1 && Object.keys(h1).some((key) => key.startsWith("__reactFiber$")));
-    });
-  }
+  await expect
+    .poll(async () => {
+      if (browserName === "webkit" && consoleErrors.some((error) => error.includes(thrown)))
+        return true;
+      return page
+        .evaluate(() => {
+          const h1 = document.querySelector("h1");
+          return Boolean(h1 && Object.keys(h1).some((key) => key.startsWith("__reactFiber$")));
+        })
+        .catch(() => false);
+    })
+    .toBe(true);
   expect(requested).toEqual(["/projects", "/projects"]);
 
   // The browser reports the 404 itself (and WebKit the second failure). Nothing else is logged.

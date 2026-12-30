@@ -20,7 +20,7 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
-import { BREAK, OPAQUE, typographicQuotes } from "./quotes";
+import { BREAK, OPAQUE, typographicQuotes } from "./quotes.ts";
 
 /**
  * Elements that keep no attribute at all. The look comes from the `.prose` rules in
@@ -76,6 +76,7 @@ const RESERVED_IDS = [
   "kb-help-h",
   "home-h",
   "idx-h",
+  "selected-h",
   "both-h",
   "off-h",
   "open-h",
@@ -394,26 +395,24 @@ const rehypeProseStyle = () => (tree: Root, file: { data: object }) => {
 };
 
 function build() {
-  return (
-    unified()
-      .use(remarkParse)
-      .use(remarkGfm)
-      // "Dangerous" only passes raw HTML through as `raw` nodes; the next step turns each
-      // into text, and nothing here ever parses one.
-      // A footnote's way back is the word, not remark's arrow (generated-look.test.ts).
-      .use(remarkRehype, { allowDangerousHtml: true, footnoteBackContent: "Back" })
-      // Before raw HTML becomes text: what was typed as markup is not prose.
-      .use(rehypeTypeset)
-      .use(rehypeRawAsText)
-      .use(rehypeSanitize)
-      // After the sanitiser: these two only add attributes this file controls.
-      // The default set has no Elixir, which most code on this site is: its blocks got the
-      // language class and no colours.
-      .use(rehypeHighlight, { languages: { ...common, elixir } })
-      .use(rehypeProseStyle)
-      .use(rehypeStringify)
-      .freeze()
-  );
+  return unified()
+    .use(remarkParse)
+    .use(remarkGfm)
+    // "Dangerous" only passes raw HTML through as `raw` nodes; the next step turns each
+    // into text, and nothing here ever parses one.
+    // A footnote's way back is the word, not remark's arrow (generated-look.test.ts).
+    .use(remarkRehype, { allowDangerousHtml: true, footnoteBackContent: "Back" })
+    // Before raw HTML becomes text: what was typed as markup is not prose.
+    .use(rehypeTypeset)
+    .use(rehypeRawAsText)
+    .use(rehypeSanitize)
+    // After the sanitiser: these two only add attributes this file controls.
+    // The default set has no Elixir, which most code on this site is: its blocks got the
+    // language class and no colours.
+    .use(rehypeHighlight, { languages: { ...common, elixir } })
+    .use(rehypeProseStyle)
+    .use(rehypeStringify)
+    .freeze();
 }
 
 let processor: ReturnType<typeof build> | undefined;
