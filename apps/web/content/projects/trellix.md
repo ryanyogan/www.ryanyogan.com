@@ -13,7 +13,7 @@ live: "https://trellix.yogan.dev"
 year: "2026"
 group: shipped
 status: live
-order: -1
+order: 0
 ---
 
 Ryan Florence built a Trello clone in his [Trellix series](https://www.youtube.com/playlist?list=PLXoynULbYuED9b2k5LS44v9TQjfXifwNu). I wanted to see what that project would look like in Remix 3, with the colored columns, cards and drag targets I liked in [Fizzy](https://www.fizzy.do/).

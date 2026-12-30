@@ -1,5 +1,5 @@
 ---
-title: "Yogan Hockey: A Love Letter to Elixir, LiveView, and the BEAM"
+title: "A Love Letter to Elixir, LiveView, and the BEAM"
 date: "February 10, 2026"
 year: "2026"
 author: "Human + AI"
@@ -14,7 +14,7 @@ So I built my own.
 
 Every existing hockey app has the same problems: stale data that's minutes behind the actual game, heavy JavaScript clients that chug on older phones, and expensive infrastructure that the developers pass along through ads and premium subscriptions. I wanted something different: real-time data, lightweight connections, and a server cost I could forget about.
 
-The NHL API is surprisingly good but painfully undocumented. There's no official developer portal, no API keys, no rate limit documentation. You just... hit endpoints and hope for the best. The community has reverse-engineered most of it, but it changes without warning every season. Yogan Hockey wraps this chaos in a real-time Phoenix LiveView application that updates scores, stats, and play-by-play without page refreshes. The entire thing runs on a single $5/month Fly.io instance serving dozens of concurrent users.
+The NHL API is surprisingly good but painfully undocumented. There's no official developer portal, no API keys, no rate limit documentation. You just... hit endpoints and hope for the best. The community has reverse-engineered most of it, but it changes without warning every season. My NHL scoreboard wraps this chaos in a real-time Phoenix LiveView application that updates scores, stats, and play-by-play without page refreshes. The entire thing runs on a single $5/month Fly.io instance serving dozens of concurrent users.
 
 ## The Full Feature Set
 

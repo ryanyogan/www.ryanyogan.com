@@ -15,7 +15,7 @@ export function OffTheClock() {
       </figure>
       <ul className="off">
         <li>
-          <b>Hockey dad and coach.</b> Two of the projects on this site exist because of it.
+          <b>Hockey dad and coach.</b> I build software between games.
         </li>
         <li>
           <b>Linux, specifically Omarchy.</b> I put vim keys in everything.

@@ -324,6 +324,32 @@ test("/projects lists exactly the published projects", async ({ page }) => {
   await expect(page.getByText(draft.title)).toHaveCount(0);
 });
 
+test("The Shipped products section starts with Yogan Hockey, bits and Trellix", async ({
+  page,
+}) => {
+  await page.goto("/projects");
+  const shipped = page.locator("#shipped .plist a");
+  const first = await shipped.evaluateAll((links) =>
+    links.slice(0, 3).map((link) => link.getAttribute("href")),
+  );
+  expect(first).toEqual(["/projects/yogan-hockey", "/projects/bits", "/projects/trellix"]);
+  await expect(page.locator('#for-people-i-know a[href="/projects/hockey-house"] b')).toHaveText(
+    "Hockey House",
+  );
+});
+
+test("Chicago training and the NHL scoreboard link to their own sites", async ({ page }) => {
+  for (const [slug, title, site, other] of [
+    ["yogan-hockey", "Yogan Hockey", "https://yogan.hockey", "hockey-house"],
+    ["hockey-house", "Hockey House", "https://hockey.yogan.dev", "yogan-hockey"],
+  ] as const) {
+    await page.goto(`/projects/${slug}`);
+    await expect(page.locator("h1")).toHaveText(title);
+    await expect(page.locator(".pd-meta .ext a").first()).toHaveAttribute("href", site);
+    await expect(page.locator(`.pd-body a[href="/projects/${other}"]`)).toBeVisible();
+  }
+});
+
 test("/projects: a retired project says so, is in the status key, and shows only under All", async ({
   page,
 }) => {

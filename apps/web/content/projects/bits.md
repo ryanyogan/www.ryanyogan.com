@@ -12,7 +12,7 @@ live: "https://bits.yogan.dev"
 year: "2026"
 group: shipped
 status: live
-order: 0
+order: -1
 ---
 
 I like having a terminal open when I'm learning something. On bits, you get to try an idea while the question is still in front of you.

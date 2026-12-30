@@ -28,7 +28,7 @@ strings. Four old paths have more specific destinations.
 | Old path           | Destination                     |
 | ------------------ | ------------------------------- |
 | `/projects/fizzy`  | `/projects/fizzy-do-mcp`        |
-| `/projects/hockey` | `/projects/yogan-hockey`        |
+| `/projects/hockey` | `/projects/hockey-house`        |
 | `/projects/klippy` | `/projects/bits#build-an-agent` |
 | `/system`          | `/projects`                     |
 

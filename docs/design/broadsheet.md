@@ -2,7 +2,7 @@
 
 The site is a newspaper front page: a centered serif masthead, a section-index nav between
 rules, a lead story with a drop cap across ruled columns, a "By the numbers" box, three ruled
-columns, classifieds, a colophon. Day and Night editions. It is the sister of Yogan Hockey's
+columns, classifieds, a colophon. Day and Night editions. It is the sister of Hockey House's
 "Agate" look — same type pairing, same newsprint palette logic — so the two sites read as one
 family.
 

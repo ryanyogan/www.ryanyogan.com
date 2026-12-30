@@ -38,7 +38,9 @@ The twenty one pilots is the live set from Mexico, not the studio records. There
 
 ## Hockey family
 
-We are a hockey family. We spend most of our time at rinks, and that is where a lot of our ideas come from. Two of the projects on this site exist because of it: [Yogan Hockey](/projects/yogan-hockey) and [Puck Pro](/projects/puck-pro).
+We spend a lot of time at rinks. I built [Yogan Hockey](/projects/yogan-hockey) to help Chicago families find a place to skate and split the cost of ice time.
+
+We follow the NHL on [Hockey House](/projects/hockey-house). I've also been tinkering with [Puck Pro](/projects/puck-pro) to give my kids feedback on their shots.
 
 I am a hockey dad and a coach. We tailgate. We are also big into RVs, and now that hockey has us traveling, we are planning which one to get.
 

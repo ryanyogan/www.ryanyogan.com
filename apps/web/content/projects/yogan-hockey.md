@@ -1,42 +1,33 @@
 ---
 title: "Yogan Hockey"
-summary: "Live NHL scores, game replays and a model that has to pick a winner before puck drop"
-tagline: "I built a scoreboard for my hockey family. Now we get to keep score on the model, too."
+summary: "Find a rink, a coach or a few more skaters to split the cost of ice in Chicago."
+tagline: "I built Yogan Hockey for Chicago hockey families. Find a rink near you, explore training options and share the cost of ice time."
 tech:
+  - Remix 3
   - TypeScript
-  - TanStack Start
-  - Durable Objects
+  - Cloudflare Workers
   - D1
-  - Workers AI
-github: "https://github.com/ryanyogan/yogan-hockey-2026"
-live: "https://hockey.yogan.dev"
+live: "https://yogan.hockey"
 year: "2026"
-featured: true
-group: for-people-i-know
+group: shipped
 status: live
-order: 1
+order: -2
 ---
 
-Before puck drop, a model picks the winner, gives a probability and explains its pick. Once the game ends, the final score decides whether it was right. The season record is on [the dashboard](https://hockey.yogan.dev).
+The expensive part of getting a little extra ice time for your kid is that they tend to rent you the whole rink.
 
-## One game, one feed
+I'm a hockey dad and a coach in Chicago. I built [Yogan Hockey](https://yogan.hockey) to make it easier for families to get on the ice together.
 
-If ten of us are watching the same game, we only need to ask ESPN for the score once. A Durable Object per game polls while someone is watching and pushes updates to everyone connected. After the final horn, D1 stores the plays so the same page can replay the game.
+## Finding ice
 
-The [prediction code](https://github.com/ryanyogan/yogan-hockey-2026/blob/main/apps/web/agents/prediction.ts) checks the shape of the answer, retries once and has a fallback model. A daily cap bounds the number of calls.
+The [rink directory](https://yogan.hockey/rinks) covers 50 rinks in and around Chicago. You can search by town, ZIP code or program. If you're just getting started, I wrote up [what a day at Camp Yogan looks like](https://yogan.hockey/experience).
 
-## The original LiveView app
+## Six spots and twenty skaters
 
-I built the [first version](https://github.com/ryanyogan/yogan_hockey) in Elixir to follow the NHL and my brother Andrew's season in Germany's DEL2. It ran on one small Fly.io machine.
+Say you've booked an hour of ice for $300. You need at least six skaters to make it work. Post the time on [Shared Ice](https://yogan.hockey/pods) and a parent can see right away that it'll cost at most $50. Get ten skaters and it's $30 apiece. Goalies skate free.
 
-### Three GenServers
+My favorite test puts twenty skaters up against a session with six spots. They all try to join at the same time.
 
-The supervision tree has three polling processes. LiveScoresServer polls live scores every 30 seconds. TeamsServer polls teams and standings every five minutes. YoganStatsServer polls Andrew's stats every five minutes and backs off on failure. Each one owns a single concern, crashes on its own, and is restarted by its supervisor.
+If I check for an open spot in one query and claim it in another, several families can get the good news about that last spot. In D1 the availability check and the insert happen in the same SQL statement. Six get in. Fourteen go on the waitlist.
 
-The NHL data comes from ESPN's public endpoints.
-
-### ETS instead of Redis
-
-Each GenServer writes what it fetched into ETS (Erlang Term Storage), and Phoenix PubSub pushes the change to every connected LiveView. Reads happen in-process, with no network hop and no external cache. For one node that is enough.
-
-The original is still at [yogan-hockey.fly.dev](https://yogan-hockey.fly.dev), on one shared-CPU Fly.io machine with 512 MB of memory.
+If you came here for NHL scores and predictions, that's [Hockey House](/projects/hockey-house).
